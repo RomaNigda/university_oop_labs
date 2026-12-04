@@ -21,6 +21,7 @@ public class Clinic
     public SessionEventTracker Tracker { get; }
     public ClinicExporter Exporter { get; }
     public SessionManager Session { get; }
+    public AppointmentPipeline Pipeline { get; }
 
     public Clinic(string name)
     {
@@ -39,6 +40,7 @@ public class Clinic
         Tracker = new SessionEventTracker(this);
         Exporter = new ClinicExporter(this);
         Session = new SessionManager();
+        Pipeline = new AppointmentPipeline();
 
         SubscribeEvents();
     }
